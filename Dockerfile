@@ -6,10 +6,12 @@ RUN pip3 install --break-system-packages jupyterlab
 
 WORKDIR /app
 
-COPY client/package*.json ./client/
+COPY --chown=1000:1000 client/package*.json ./client/
 RUN cd client && npm install
 
-COPY . .
+COPY --chown=1000:1000 . .
+
+RUN chown -R 1000:1000 /app
 
 EXPOSE 8888
 
